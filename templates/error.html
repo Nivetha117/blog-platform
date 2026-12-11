@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ code }} | InkWell{% endblock %}{% block content %}<div class="empty-state"><p class="eyebrow">ERROR {{ code }}</p><h1>Oops!</h1><p>{{ message }}</p><a class="button" href="{{ url_for('index') }}">Back to home</a></div>{% endblock %}

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}InkWell | Blog Platform{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header class="site-header"><a class="brand" href="{{ url_for('index') }}">Ink<span>Well.</span></a>
+<nav><a href="{{ url_for('index') }}">Explore</a>{% if current_user %}<a href="{{ url_for('create_post') }}">Write a post</a><span class="nav-user">Hi, {{ current_user.username }}</span><a class="nav-button" href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a><a class="nav-button" href="{{ url_for('register') }}">Get started</a>{% endif %}</nav></header>
+<main class="container">{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer><p>InkWell Blog Platform · Built with Flask and PostgreSQL</p></footer><script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
